@@ -20,6 +20,24 @@ Most of that code is private, so this profile is the part I can share.
 
 An MCP server that hands an agent only the tables relevant to its question instead of dumping the whole schema. Read-only is enforced below the prompt: a SQL AST policy that catches a DELETE hidden inside a CTE and a SELECT-only database role, with read-only transactions and a statement timeout behind them. CI runs a planted-fault matrix that has to block every unsafe query and let every safe one through.
 
+<a href="https://github.com/akshayyswami/ats-resume-tailor">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/ats-resume-tailor-dark.svg">
+    <img alt="ats-resume-tailor: a Claude Code plugin and CLI for tailoring a resume. 41 of 41 planted faults caught, 12 of 12 clean inputs allowed, across 26 of 26 rules." src="./assets/ats-resume-tailor-light.svg" width="100%">
+  </picture>
+</a>
+
+A resume tailor for Claude Code, Codex and Cursor. The agent drafts; the CLI checks every claim against an evidence file you verified, so a resume cannot say a number or a skill you cannot back up. CI plants 41 faults (an inflated number, a skill the ledger marks not claimable, a PDF whose columns read out of order) next to 12 clean inputs: all 41 are caught and all 12 pass. I also asked a model to tailor a resume to 24 invented job descriptions. It claimed none of the 48 skills it was missing, so the gate had nothing to block there, and the README says so.
+
+<a href="https://github.com/akshayyswami/agent-capability-scanner">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/agent-capability-scanner-dark.svg">
+    <img alt="agent-capability-scanner: a Claude Code plugin, CLI and GitHub Action. On 40 programs no rule had been written for, the first run had precision 0.73 and recall 0.62, and missed 10 of 26 faults. agent-audit 0.20.0 had 0.31 and 0.19, OrthoSec 0.14.0 had 1.00 and 0.08." src="./assets/agent-capability-scanner-light.svg" width="100%">
+  </picture>
+</a>
+
+A static scanner for Python agents. It reads the code without running it and prints each path from text the agent reads (a mail, a web page) to a side effect (a send call, a shell), with the file and line of every step and whether a check in the code stands in the way. It also finds keys, personal data and internal addresses that reach a prompt or a log. On 40 programs no rule had been written for, the first run had precision 0.73 and recall 0.62: it missed 10 of 26 faults, 7 of them in silence. Two other scanners ran once on the same programs. The programs and labels were written by language model agents, and what the scanner cannot follow it lists as not checked.
+
 ### What I've built at work
 
 - **An agent inside enterprise software.** It walks people through IBM TRIRIGA by driving the real web UI, live with a customer's team. Save, Submit and Delete are blocked in the tool layer, so the model can't change customer data whatever it decides.
