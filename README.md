@@ -38,6 +38,15 @@ A resume tailor for Claude Code, Codex and Cursor. The agent drafts; the CLI che
 
 A static scanner for Python agents. It reads the code without running it and prints each path from text the agent reads (a mail, a web page) to a side effect (a send call, a shell), with the file and line of every step and whether a check in the code stands in the way. It also finds keys, personal data and internal addresses that reach a prompt or a log. On 40 programs no rule had been written for, the first run had precision 0.73 and recall 0.62: it missed 10 of 26 faults, 7 of them in silence. Two other scanners ran once on the same programs. The programs and labels were written by language model agents, and what the scanner cannot follow it lists as not checked.
 
+<a href="https://github.com/akshayyswami/aws-diagram-generator">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/aws-diagram-generator-dark.svg">
+    <img alt="aws-diagram-generator: a Claude Code skill and command line tool. On 5 held-out public stacks, 59 of 59 labelled resources are in the right frame, and a model alone also scored 59 of 59. Crossing arrows: 0 for the tool, 3 for a model alone, 99 for cfn-diagram 1.1.40." src="./assets/aws-diagram-generator-light.svg" width="100%">
+  </picture>
+</a>
+
+A tool that draws a CloudFormation, SAM or synthesized CDK template as an editable draw.io file, with VPC, availability zone and subnet frames. It makes no model call, so one template gives the same file every time on one machine, and what it cannot resolve it lists in the file as not checked. On 5 held-out public stacks, 59 of 59 labelled resources land in the right frame. A model given the same written rule also scored 59 of 59, so that figure does not show the tool beating a model. The difference is in the arrows: 0 cross for the tool, 3 for the model and 99 for cfn-diagram. The labels were written by agent sessions from a written rule, and the tool has changed since that first run, so those stacks are no longer a blind test.
+
 ### What I've built at work
 
 - **An agent inside enterprise software.** It walks people through IBM TRIRIGA by driving the real web UI, live with a customer's team. Save, Submit and Delete are blocked in the tool layer, so the model can't change customer data whatever it decides.
